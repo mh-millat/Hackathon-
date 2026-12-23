@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:4000
+@eventId = REPLACE_WITH_EVENT_ID
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Event
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+
+{
+  "title": "Node.js & MongoDB Workshop",
+  "date": "2027-06-15T18:00:00.000Z",
+  "totalSeats": 50
+}
+
+### List All Events
+GET {{baseUrl}}/api/events
+
+### Book a Seat (Valid)
+POST {{baseUrl}}/api/events/{{eventId}}/book
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com"
+}
+
+### Book a Seat (Duplicate Email -> 409)
+POST {{baseUrl}}/api/events/{{eventId}}/book
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "ALICE@example.com"
+}
+
+### Book a Seat (Invalid Event ID -> 400)
+POST {{baseUrl}}/api/events/invalid-id/book
+Content-Type: application/json
+
+{
+  "name": "Bob Smith",
+  "email": "bob@example.com"
+}
